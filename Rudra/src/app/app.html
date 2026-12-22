@@ -1,0 +1,128 @@
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#home" aria-label="Rudra Clinic home">
+      <span class="brand-mark">R</span>
+      <span>RUDRA CLINIC<small>SKIN • HAIR • LASER</small></span>
+    </a>
+    <button class="menu-button" type="button" (click)="menuOpen = !menuOpen" aria-label="Toggle menu">☰</button>
+    <nav [class.open]="menuOpen">
+      <a href="#about" (click)="menuOpen = false">{{ language === 'en' ? 'About' : 'અમારા વિશે' }}</a>
+      <a href="#services" (click)="menuOpen = false">{{ language === 'en' ? 'Services' : 'સેવાઓ' }}</a>
+      <a href="#contact" (click)="menuOpen = false">{{ language === 'en' ? 'Contact' : 'સંપર્ક' }}</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="language" type="button" (click)="toggleLanguage()">{{ language === 'en' ? 'ગુજરાતી' : 'English' }}</button>
+      <button class="button dark" type="button" (click)="openBooking()">{{ language === 'en' ? 'Book Appointment' : 'એપોઇન્ટમેન્ટ બુક કરો' }}</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="home">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{{ language === 'en' ? 'WELCOME TO RUDRA CLINIC' : 'રુદ્ર ક્લિનિકમાં આપનું સ્વાગત છે' }}</p>
+        <h1>{{ language === 'en' ? 'Care for your skin.' : 'તમારી ત્વચાની સંભાળ.' }} <em>{{ language === 'en' ? 'Confidence for you.' : 'તમારા આત્મવિશ્વાસ માટે.' }}</em></h1>
+        <p class="lead">{{ language === 'en' ? 'Thoughtful skin, hair and laser consultations in a warm, welcoming clinic environment.' : 'આવકારદાયક ક્લિનિક વાતાવરણમાં ત્વચા, વાળ અને લેસર અંગે કાળજીપૂર્વકનો પરામર્શ.' }}</p>
+        <div class="hero-actions">
+          <button class="button dark" type="button" (click)="openBooking()">{{ language === 'en' ? 'Book a Consultation' : 'પરામર્શ બુક કરો' }}</button>
+          <a class="text-link" href="tel:+918980708036">+91 89807 08036 <span>→</span></a>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Rudra Clinic brand">
+        <span class="orbit orbit-one"></span>
+        <span class="orbit orbit-two"></span>
+        <div class="monogram">
+          <span>R</span>
+          <strong>RUDRA</strong>
+          <small>CLINIC</small>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="doctor-section" id="about">
+    <div class="wrap doctor-grid">
+      <div class="doctor-card">
+        <div class="portrait"><span>BM</span></div>
+        <div class="doctor-badge">
+          <strong>Dr. Bhargav Makwana</strong>
+          <span>BHMS, PGDCC</span>
+        </div>
+      </div>
+      <div class="doctor-copy">
+        <p class="eyebrow">{{ language === 'en' ? 'MEET YOUR DOCTOR' : 'તમારા ડૉક્ટરને મળો' }}</p>
+        <h2>{{ language === 'en' ? 'Personal attention.' : 'વ્યક્તિગત ધ્યાન.' }} <em>{{ language === 'en' ? 'Thoughtful care.' : 'કાળજીપૂર્વકની સારવાર.' }}</em></h2>
+        <p>{{ language === 'en' ? 'At Rudra Clinic, every concern begins with listening. We take time to understand your needs and discuss a clear, practical care plan.' : 'રુદ્ર ક્લિનિકમાં દરેક સમસ્યા સાંભળવાથી શરૂ થાય છે. અમે તમારી જરૂરિયાતોને સમજવા અને સ્પષ્ટ, વ્યવહારુ કાળજી યોજના ચર્ચવા સમય લઈએ છીએ.' }}</p>
+        <div class="trust-row">
+          <div><strong>01</strong><span>{{ language === 'en' ? 'Individual assessment' : 'વ્યક્તિગત મૂલ્યાંકન' }}</span></div>
+          <div><strong>02</strong><span>{{ language === 'en' ? 'Clear guidance' : 'સ્પષ્ટ માર્ગદર્શન' }}</span></div>
+          <div><strong>03</strong><span>{{ language === 'en' ? 'Patient support' : 'રોગી સહાય' }}</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="services-section" id="services">
+    <div class="wrap">
+      <div class="section-heading">
+        <div><p class="eyebrow">{{ language === 'en' ? 'WHAT WE OFFER' : 'અમારી સેવાઓ' }}</p><h2>{{ language === 'en' ? 'Care, tailored to you.' : 'તમારા માટે બનાવેલી કાળજી.' }}</h2></div>
+        <p>{{ language === 'en' ? 'Explore our consultation categories. Suitability and treatment options are discussed after assessment.' : 'અમારી પરામર્શ સેવાઓ જાણો. સારવાર વિકલ્પો વ્યક્તિગત મૂલ્યાંકન પછી ચર્ચવામાં આવે છે.' }}</p>
+      </div>
+      <div class="service-grid">
+        @for (service of services; track service.title) {
+          <article>
+            <span class="service-icon">{{ service.icon }}</span>
+            <h3>{{ language === 'en' ? service.title : service.gujarati }}</h3>
+            <p>{{ language === 'en' ? service.text : service.guText }}</p>
+            <button type="button" (click)="openBooking()">{{ language === 'en' ? 'Enquire' : 'જાણ કરો' }} <span>→</span></button>
+          </article>
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section" id="contact">
+    <div class="wrap contact-grid">
+      <div>
+        <p class="eyebrow">{{ language === 'en' ? 'GET IN TOUCH' : 'સંપર્ક કરો' }}</p>
+        <h2>{{ language === 'en' ? 'Ready to begin?' : 'શરૂ કરવા તૈયાર છો?' }}</h2>
+        <p>{{ language === 'en' ? 'Send a request and our team will confirm the next available appointment.' : 'વિનંતી મોકલો અને અમારી ટીમ આગામી ઉપલબ્ધ એપોઇન્ટમેન્ટની પુષ્ટિ કરશે.' }}</p>
+      </div>
+      <div class="contact-actions">
+        <button class="button light" type="button" (click)="openBooking()">{{ language === 'en' ? 'Request Appointment' : 'એપોઇન્ટમેન્ટ વિનંતી' }}</button>
+        <a href="tel:+918980708036">+91 89807 08036</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark">R</span><span>RUDRA CLINIC<small>SKIN • HAIR • LASER</small></span></a>
+    <p>Surat, Gujarat • +91 89807 08036</p>
+    <p>© {{ 2026 }} Rudra Clinic</p>
+  </div>
+</footer>
+
+@if (bookingOpen) {
+  <div class="modal-backdrop" (click)="closeBooking()">
+    <section class="booking-modal" role="dialog" aria-modal="true" (click)="$event.stopPropagation()">
+      <button class="modal-close" type="button" (click)="closeBooking()" aria-label="Close">×</button>
+      @if (success) {
+        <div class="success-state"><span>✓</span><h2>Request received</h2><p>Thank you. We will contact you to confirm your appointment.</p><button class="button dark" type="button" (click)="closeBooking()">Done</button></div>
+      } @else {
+        <p class="eyebrow">APPOINTMENT REQUEST</p>
+        <h2>Let us know how to reach you.</h2>
+        <form (ngSubmit)="submitBooking()">
+          <label>Full name<input [(ngModel)]="form.name" name="name" required placeholder="Enter your name"></label>
+          <label>Phone number<input [(ngModel)]="form.phone" name="phone" required placeholder="+91"></label>
+          <label>Service<select [(ngModel)]="form.service" name="service" required><option value="" disabled>Select a service</option><option>Skin Care</option><option>Hair Care</option><option>Laser Care</option></select></label>
+          <label>Preferred date<input [(ngModel)]="form.date" name="date" type="date"></label>
+          <label>Message<textarea [(ngModel)]="form.message" name="message" rows="3" placeholder="Tell us briefly about your concern"></textarea></label>
+          <button class="button dark submit" type="submit" [disabled]="submitting">{{ submitting ? 'Sending...' : 'Send Request' }}</button>
+        </form>
+      }
+    </section>
+  </div>
+}

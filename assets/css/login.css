@@ -1,0 +1,13 @@
+.login-modal{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:20px;background:rgba(51,37,42,.72);backdrop-filter:blur(8px)}
+.login-modal.open{display:grid}
+.login-box{width:min(420px,100%);padding:34px;background:#fffaf5;border:1px solid #eadbd5;border-radius:24px;text-align:center;box-shadow:0 30px 70px rgba(51,37,42,.24)}
+.login-box>img{width:82px;height:82px;border-radius:50%;border:2px solid #d6ad4b;margin-bottom:12px}
+.login-box h2{margin:8px 0 22px;font:32px Georgia,serif;color:#702d3b}
+.login-box form{display:grid;gap:12px;text-align:left}
+.login-box label{display:grid;gap:7px;color:#59474d;font-size:13px;font-weight:700}
+.login-box input{width:100%;border:1px solid #eadbd5;border-radius:30px;padding:12px 16px;outline:none}
+.password-row{position:relative}
+.password-row input{padding-right:52px}
+.password-row button{position:absolute;right:10px;bottom:8px;border:0;background:none;color:#702d3b;font-size:12px;font-weight:700;cursor:pointer}
+#loginError{min-height:18px;margin:0;color:#a63d4d;font-size:13px}
+.login-box .btn{width:100%;height:46px;border-radius:30px}
