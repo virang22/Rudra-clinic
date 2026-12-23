@@ -7,6 +7,14 @@
 }
 
 @media (max-width: 760px) {
+  .visual-card .monogram {
+    width: min(130px, 100%);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
+    object-position: center;
+  }
+
   .navin {
     flex-wrap: wrap;
     gap: 10px;
