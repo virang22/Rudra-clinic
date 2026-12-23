@@ -1,17 +1,6 @@
 const form = document.getElementById('loginForm');
 const errorMessage = document.getElementById('loginError');
 const submitButton = document.getElementById('googleSignIn');
-const allowedEmails = (window.RUDRA_ALLOWED_GOOGLE_EMAILS || []).map((email) => email.toLowerCase());
-const previousLoginError = sessionStorage.getItem('clinicLoginError');
-
-if (previousLoginError) {
-  errorMessage.textContent = previousLoginError;
-  sessionStorage.removeItem('clinicLoginError');
-}
-
-function isClinicGoogleAccount(email) {
-  return Boolean(email && allowedEmails.includes(email.toLowerCase()));
-}
 
 async function redirectIfSignedIn() {
   if (!window.rudraSupabase) {
@@ -26,15 +15,7 @@ async function redirectIfSignedIn() {
     return;
   }
   if (!data.session) return;
-
-  if (isClinicGoogleAccount(data.session.user.email)) {
-    window.location.replace('index.html');
-    return;
-  }
-
-  const { error: signOutError } = await window.rudraSupabase.auth.signOut();
-  if (signOutError) console.error('Supabase sign-out failed:', signOutError.message);
-  errorMessage.textContent = 'This Google account is not authorized for the clinic.';
+  window.location.replace('index.html');
 }
 
 form.addEventListener('submit', async (event) => {

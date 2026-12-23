@@ -1,11 +1,6 @@
 const supabaseClient = window.rudraSupabase;
-const allowedClinicEmails = (window.RUDRA_ALLOWED_GOOGLE_EMAILS || []).map((email) => email.toLowerCase());
 
-function isClinicGoogleAccount(email) {
-  return Boolean(email && allowedClinicEmails.includes(email.toLowerCase()));
-}
-
-async function requireClinicSession() {
+async function requireSignedInSession() {
   if (!supabaseClient) {
     window.location.replace('login.html');
     return false;
@@ -18,13 +13,6 @@ async function requireClinicSession() {
     return false;
   }
   if (!data.session) {
-    window.location.replace('login.html');
-    return false;
-  }
-  if (!isClinicGoogleAccount(data.session.user.email)) {
-    const { error: signOutError } = await supabaseClient.auth.signOut();
-    if (signOutError) console.error('Supabase sign-out failed:', signOutError.message);
-    sessionStorage.setItem('clinicLoginError', 'This Google account is not authorized for the clinic.');
     window.location.replace('login.html');
     return false;
   }
@@ -138,9 +126,7 @@ function createAppointmentDialog() {
     let data;
     try {
       const result = await supabaseClient
-        .from('appointments')
-        .select('preferred_time,status')
-        .eq('preferred_date', selectedDate);
+        .rpc('get_appointment_slot_availability', { slot_date: selectedDate });
       if (result.error) throw result.error;
       data = result.data;
     } catch (error) {
@@ -151,24 +137,10 @@ function createAppointmentDialog() {
     }
     if (loadVersion !== slotLoadVersion) return;
 
-    const bookings = new Map();
-    for (const appointment of data || []) {
-      if (String(appointment.status).toLowerCase() === 'cancelled') continue;
-      const time = String(appointment.preferred_time || '').slice(0, 5);
-      if (time) bookings.set(time, (bookings.get(time) || 0) + 1);
-    }
-
-    const slots = [];
-    for (const [startHour, endHour] of [[9, 13], [15, 20]]) {
-      for (let minutes = startHour * 60; minutes < endHour * 60; minutes += 30) {
-        const hour = String(Math.floor(minutes / 60)).padStart(2, '0');
-        const minute = String(minutes % 60).padStart(2, '0');
-        slots.push(`${hour}:${minute}`);
-      }
-    }
-
-    for (const slot of slots) {
-      const remaining = Math.max(0, 2 - (bookings.get(slot) || 0));
+    for (const availableSlot of data || []) {
+      const slot = String(availableSlot.preferred_time || '').slice(0, 5);
+      if (!/^\d{2}:\d{2}$/.test(slot)) continue;
+      const remaining = Math.max(0, Number(availableSlot.remaining_slots) || 0);
       const past = isPastSlot(selectedDate, slot);
       const option = new Option(
         `${formatSlot(slot)}${past ? ' — Past' : remaining === 0 ? ' — Fully booked' : ` — ${remaining} slot${remaining === 1 ? '' : 's'} left`}`,
@@ -229,7 +201,7 @@ function createAppointmentDialog() {
 }
 
 async function initializeClinicPage() {
-  const signedIn = await requireClinicSession();
+  const signedIn = await requireSignedInSession();
   if (!signedIn) return;
 
   document.addEventListener('click', (event) => {
