@@ -1,3 +1,11 @@
+.doctor-photo {
+  width: 220px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center;
+}
+
 @media (max-width: 760px) {
   .navin {
     flex-wrap: wrap;
