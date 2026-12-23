@@ -12,6 +12,10 @@
     gap: 10px;
   }
 
+  .brand {
+    margin-inline: auto;
+  }
+
   .actions {
     flex: 1 1 100%;
     justify-content: flex-end;
