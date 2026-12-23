@@ -1,0 +1,4 @@
+project_id = "hausannecmiwpwztasik"
+
+[functions.notify-appointment-whatsapp]
+verify_jwt = true
