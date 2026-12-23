@@ -1,0 +1,19 @@
+@media (max-width: 760px) {
+  .navin {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .actions {
+    flex: 1 1 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+  }
+
+  .actions .lang,
+  .actions .btn,
+  .actions .auth-logout {
+    padding: 8px 12px;
+    font-size: 12px;
+  }
+}
