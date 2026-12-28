@@ -1,13 +1,13 @@
 :root {
-  --wine: #14213d;
+  --wine: #1a2d4c;
   --wine2: #2b416b;
-  --cream: #f3f6fb;
-  --ink: #172033;
-  --muted: #647087;
-  --line: #dce3ef;
-  --gold: #bd9541;
-  --gold-dark: #795a1b;
-  color-scheme: light;
+  --cream: #1a2d4c;
+  --ink: #f4f6fb;
+  --muted: #c3cede;
+  --line: #405675;
+  --gold: #d5b36a;
+  --gold-dark: #e3c781;
+  color-scheme: dark;
 }
 
 html {
@@ -15,33 +15,33 @@ html {
 }
 
 body {
-  background: var(--cream);
-  color: var(--ink);
+  background: #1a2d4c;
+  color: #f4f6fb;
 }
 
 .top {
-  background: #101a33;
-  color: #e3c781;
+  background: #14243f;
+  color: #d5b36a;
 }
 
 .nav {
-  background: rgb(251 252 255 / 96%);
-  border-color: var(--line);
+  background: rgb(26 45 76 / 96%);
+  border-color: #405675;
   backdrop-filter: blur(16px);
   animation: nav-enter 700ms ease-out both;
 }
 
 .brand {
-  color: #14213d;
+  color: #f4f6fb;
 }
 
 .brand small,
 .eyebrow {
-  color: var(--gold-dark);
+  color: #d5b36a;
 }
 
 .links {
-  color: #35435e;
+  color: #d6deeb;
 }
 
 .links a,
@@ -53,39 +53,39 @@ body {
 
 .links a:hover,
 .brand:hover {
-  color: var(--gold);
+  color: #e3c781;
 }
 
 .lang,
 .btn {
-  border-color: var(--gold);
-  color: var(--gold-dark);
+  border-color: rgb(213 179 106 / 65%);
+  color: #e3c781;
 }
 
 .lang:hover,
 .btn:hover {
-  border-color: var(--gold-dark);
+  border-color: #e3c781;
   transform: translateY(-2px);
 }
 
 .btn.primary,
 .cta .btn {
-  border-color: var(--gold);
-  background: var(--gold);
-  color: #14213d;
+  border-color: #d5b36a;
+  background: #d5b36a;
+  color: #14243f;
 }
 
 .btn.primary:hover,
 .cta .btn:hover {
-  background: #d8b15c;
+  background: #e3c781;
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(circle at 85% 25%, #dce5f3 0, transparent 30%),
-    linear-gradient(115deg, #f3f6fb, #e8eef8);
+    radial-gradient(ellipse at 82% 24%, rgb(213 179 106 / 10%), transparent 34%),
+    linear-gradient(120deg, #1a2d4c 12%, #223a5f 68%, #29466e);
 }
 
 .hero::before {
@@ -110,17 +110,17 @@ body {
 }
 
 .hero h1 {
-  color: #14213d;
+  color: #fff;
 }
 
 .hero p {
-  color: var(--muted);
+  color: #c3cede;
 }
 
 .hero-visual {
-  border: 1px solid rgb(189 149 65 / 72%);
-  background: linear-gradient(145deg, #edf4ff, #d9e8fb 55%, #c6daf3);
-  box-shadow: 0 22px 55px rgb(44 73 117 / 14%);
+  border: 1px solid rgb(213 179 106 / 55%);
+  background: linear-gradient(145deg, #29466e, #3a5781 55%, #1b2e4e);
+  box-shadow: 0 26px 70px rgb(0 0 0 / 24%), inset 0 0 50px rgb(213 179 106 / 5%);
   animation: visual-float 7s ease-in-out infinite;
 }
 
@@ -133,13 +133,13 @@ body {
 }
 
 .visual-card strong {
-  color: #14213d;
+  color: #fff;
   text-shadow: 0 2px 24px rgb(0 0 0 / 28%);
   animation: logo-copy-enter 700ms ease-out 550ms both;
 }
 
 .visual-card span {
-  color: var(--gold-dark);
+  color: #e3c781;
   animation: logo-copy-enter 700ms ease-out 680ms both;
 }
 
@@ -148,18 +148,18 @@ body {
 }
 
 .section {
-  background: var(--cream);
+  background: #1a2d4c;
 }
 
 .section.white {
-  background: #fbfcff;
+  background: #20385d;
 }
 
 .section h2,
 .doctor h3,
 .service h3,
 .contact-card h3 {
-  color: var(--gold-dark);
+  color: #f4f6fb;
 }
 
 .lead,
@@ -168,12 +168,12 @@ body {
 .contact-card,
 .muted,
 .small {
-  color: var(--muted);
+  color: #c3cede;
 }
 
 .doctor-photo {
-  border: 1px solid rgb(189 149 65 / 45%);
-  box-shadow: 0 10px 24px rgb(16 26 51 / 12%);
+  border: 1px solid rgb(213 179 106 / 45%);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 22%);
 }
 
 .services {
@@ -203,7 +203,7 @@ body {
   min-height: 330px;
   gap: 8px;
   padding: 12px;
-  background: #dce3ef;
+  background: #172945;
 }
 
 .service-gallery__item {
@@ -220,7 +220,7 @@ body {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 70% 25%, rgb(213 179 106 / 18%), transparent 48%),
-    linear-gradient(145deg, #1d3151, #111b2d 72%);
+    linear-gradient(145deg, #2b466d, #1e3455 72%);
 }
 
 .service-gallery__item:first-child {
@@ -231,7 +231,7 @@ body {
   position: absolute;
   z-index: 1;
   inset: 0;
-  background: linear-gradient(0deg, rgb(7 13 24 / 78%), transparent 68%);
+  background: linear-gradient(0deg, rgb(13 25 43 / 76%), transparent 68%);
   content: "";
   pointer-events: none;
 }
@@ -248,26 +248,26 @@ body {
 .service--hair .service-gallery__item {
   background:
     radial-gradient(ellipse at 30% 28%, rgb(213 179 106 / 16%), transparent 48%),
-    linear-gradient(145deg, #152944, #101a2b 72%);
+    linear-gradient(145deg, #29476d, #1e3455 72%);
 }
 
 .service--laser .service-gallery__item {
   background:
     radial-gradient(ellipse at 72% 35%, rgb(101 143 191 / 24%), transparent 48%),
-    linear-gradient(145deg, #203657, #111b2d 72%);
+    linear-gradient(145deg, #304f79, #20385d 72%);
 }
 
 .service-gallery__item span,
 .service-gallery__item small {
   position: relative;
   z-index: 2;
-  color: #f1d58f;
+  color: #f4f6fb;
   font-size: .68rem;
   letter-spacing: .18em;
 }
 
 .service-gallery__item small {
-  color: #f1d58f;
+  color: #d6deeb;
   font-size: .58rem;
   text-transform: uppercase;
 }
@@ -305,41 +305,41 @@ body {
 
 .service,
 .contact-card {
-  border: 1px solid var(--line);
-  background: linear-gradient(145deg, #fff, #f4f7fc);
-  box-shadow: 0 12px 32px rgb(16 26 51 / 8%);
+  border: 1px solid #405675;
+  background: linear-gradient(145deg, #2b466e, #22385b);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
   transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .service:hover,
 .contact-card:hover {
   transform: translateY(-6px);
-  border-color: rgb(189 149 65 / 68%);
-  box-shadow: 0 20px 42px rgb(16 26 51 / 14%);
+  border-color: rgb(213 179 106 / 68%);
+  box-shadow: 0 20px 42px rgb(0 0 0 / 20%);
 }
 
 .service .symbol {
-  color: var(--gold-dark);
+  color: #e3c781;
 }
 
 .cta {
-  border: 1px solid rgb(189 149 65 / 55%);
-  background: linear-gradient(115deg, #172747, #101a33);
-  box-shadow: 0 20px 50px rgb(16 26 51 / 18%);
+  border: 1px solid rgb(213 179 106 / 42%);
+  background: linear-gradient(115deg, #2a466f, #1a2d4c);
+  box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
 }
 
 .cta p {
-  color: #d6deed;
+  color: #d6deeb;
 }
 
 footer {
-  background: #0c152a;
-  color: #d6deed;
-  border-top: 1px solid #263756;
+  background: #14243f;
+  color: #d6deeb;
+  border-top: 1px solid #405675;
 }
 
 footer strong {
-  color: #e3c781;
+  color: #f4f6fb;
 }
 
 .wa {
@@ -347,28 +347,28 @@ footer strong {
 }
 
 .auth-logout {
-  border-color: rgb(189 149 65 / 65%);
-  color: var(--gold-dark);
+  border-color: rgb(213 179 106 / 65%);
+  color: #e3c781;
 }
 
 .auth-logout:hover {
-  background: rgb(189 149 65 / 10%);
+  background: rgb(213 179 106 / 10%);
 }
 
 .login-modal,
 .appointment-dialog {
-  background: rgb(4 8 15 / 82%);
+  background: rgb(9 17 31 / 64%);
 }
 
 .login-box,
 .appointment-dialog__card {
-  border-color: var(--line);
-  background: #fbfcff;
-  color: var(--ink);
+  border-color: rgb(213 179 106 / 38%);
+  background: linear-gradient(145deg, #29466e, #1a2d4c);
+  color: #f4f6fb;
 }
 
 .login-box {
-  box-shadow: 0 30px 70px rgb(10 19 39 / 24%);
+  box-shadow: 0 30px 90px rgb(0 0 0 / 38%);
   animation: login-box-enter 700ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
@@ -378,34 +378,34 @@ footer strong {
 
 .login-box h2,
 .appointment-dialog__card h2 {
-  color: var(--gold-dark);
+  color: #f4f6fb;
 }
 
 .login-box label,
 .appointment-form label {
-  color: #35435e;
+  color: #d6deeb;
 }
 
 .login-box input,
 .appointment-form input,
 .appointment-form select,
 .appointment-form textarea {
-  border-color: var(--line);
-  background: #fff;
-  color: var(--ink);
+  border-color: #405675;
+  background: #172945;
+  color: #f4f6fb;
 }
 
 .login-box input:focus,
 .appointment-form input:focus,
 .appointment-form select:focus,
 .appointment-form textarea:focus {
-  border-color: #526b98;
-  box-shadow: 0 0 0 3px rgb(82 107 152 / 14%);
+  border-color: #d5b36a;
+  box-shadow: 0 0 0 3px rgb(213 179 106 / 16%);
 }
 
 .appointment-dialog__card > p,
 .appointment-dialog__close {
-  color: var(--muted);
+  color: #c3cede;
 }
 
 .google-login {
