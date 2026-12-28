@@ -1,13 +1,13 @@
 :root {
-  --wine: #d5b36a;
-  --wine2: #e3c781;
-  --cream: #0b1220;
-  --ink: #f4f6fb;
-  --muted: #aab6c8;
-  --line: #29364d;
-  --gold: #d5b36a;
-  --gold-dark: #e3c781;
-  color-scheme: dark;
+  --wine: #14213d;
+  --wine2: #2b416b;
+  --cream: #f3f6fb;
+  --ink: #172033;
+  --muted: #647087;
+  --line: #dce3ef;
+  --gold: #bd9541;
+  --gold-dark: #795a1b;
+  color-scheme: light;
 }
 
 html {
@@ -15,33 +15,33 @@ html {
 }
 
 body {
-  background: #0b1220;
-  color: #f4f6fb;
+  background: var(--cream);
+  color: var(--ink);
 }
 
 .top {
-  background: #070d18;
-  color: #d5b36a;
+  background: #101a33;
+  color: #e3c781;
 }
 
 .nav {
-  background: rgb(11 18 32 / 96%);
-  border-color: #29364d;
+  background: rgb(251 252 255 / 96%);
+  border-color: var(--line);
   backdrop-filter: blur(16px);
   animation: nav-enter 700ms ease-out both;
 }
 
 .brand {
-  color: #f4f6fb;
+  color: #14213d;
 }
 
 .brand small,
 .eyebrow {
-  color: #d5b36a;
+  color: var(--gold-dark);
 }
 
 .links {
-  color: #c5ceda;
+  color: #35435e;
 }
 
 .links a,
@@ -53,39 +53,39 @@ body {
 
 .links a:hover,
 .brand:hover {
-  color: #e3c781;
+  color: var(--gold);
 }
 
 .lang,
 .btn {
-  border-color: rgb(213 179 106 / 65%);
-  color: #e3c781;
+  border-color: var(--gold);
+  color: var(--gold-dark);
 }
 
 .lang:hover,
 .btn:hover {
-  border-color: #e3c781;
+  border-color: var(--gold-dark);
   transform: translateY(-2px);
 }
 
 .btn.primary,
 .cta .btn {
-  border-color: #d5b36a;
-  background: #d5b36a;
-  color: #0b1220;
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #14213d;
 }
 
 .btn.primary:hover,
 .cta .btn:hover {
-  background: #e3c781;
+  background: #d8b15c;
 }
 
 .hero {
   position: relative;
   overflow: hidden;
   background:
-    radial-gradient(ellipse at 82% 24%, rgb(213 179 106 / 12%), transparent 34%),
-    linear-gradient(120deg, #0b1220 12%, #101c31 68%, #14213a);
+    radial-gradient(circle at 85% 25%, #dce5f3 0, transparent 30%),
+    linear-gradient(115deg, #f3f6fb, #e8eef8);
 }
 
 .hero::before {
@@ -110,17 +110,17 @@ body {
 }
 
 .hero h1 {
-  color: #fff;
+  color: #14213d;
 }
 
 .hero p {
-  color: #aab6c8;
+  color: var(--muted);
 }
 
 .hero-visual {
-  border: 1px solid rgb(213 179 106 / 55%);
-  background: linear-gradient(145deg, #172641, #233b60 55%, #111d33);
-  box-shadow: 0 26px 70px rgb(0 0 0 / 35%), inset 0 0 50px rgb(213 179 106 / 5%);
+  border: 1px solid rgb(189 149 65 / 72%);
+  background: linear-gradient(145deg, #edf4ff, #d9e8fb 55%, #c6daf3);
+  box-shadow: 0 22px 55px rgb(44 73 117 / 14%);
   animation: visual-float 7s ease-in-out infinite;
 }
 
@@ -133,13 +133,13 @@ body {
 }
 
 .visual-card strong {
-  color: #fff;
+  color: #14213d;
   text-shadow: 0 2px 24px rgb(0 0 0 / 28%);
   animation: logo-copy-enter 700ms ease-out 550ms both;
 }
 
 .visual-card span {
-  color: #e3c781;
+  color: var(--gold-dark);
   animation: logo-copy-enter 700ms ease-out 680ms both;
 }
 
@@ -148,18 +148,18 @@ body {
 }
 
 .section {
-  background: #0b1220;
+  background: var(--cream);
 }
 
 .section.white {
-  background: #0e1728;
+  background: #fbfcff;
 }
 
 .section h2,
 .doctor h3,
 .service h3,
 .contact-card h3 {
-  color: #e3c781;
+  color: var(--gold-dark);
 }
 
 .lead,
@@ -168,12 +168,12 @@ body {
 .contact-card,
 .muted,
 .small {
-  color: #aab6c8;
+  color: var(--muted);
 }
 
 .doctor-photo {
-  border: 1px solid rgb(213 179 106 / 45%);
-  box-shadow: 0 16px 40px rgb(0 0 0 / 34%);
+  border: 1px solid rgb(189 149 65 / 45%);
+  box-shadow: 0 10px 24px rgb(16 26 51 / 12%);
 }
 
 .services {
@@ -203,7 +203,7 @@ body {
   min-height: 330px;
   gap: 8px;
   padding: 12px;
-  background: #0c1525;
+  background: #dce3ef;
 }
 
 .service-gallery__item {
@@ -261,13 +261,13 @@ body {
 .service-gallery__item small {
   position: relative;
   z-index: 2;
-  color: #e3c781;
+  color: #f1d58f;
   font-size: .68rem;
   letter-spacing: .18em;
 }
 
 .service-gallery__item small {
-  color: #d6deeb;
+  color: #f1d58f;
   font-size: .58rem;
   text-transform: uppercase;
 }
@@ -305,37 +305,37 @@ body {
 
 .service,
 .contact-card {
-  border: 1px solid #29364d;
-  background: linear-gradient(145deg, #131f33, #101a2b);
-  box-shadow: 0 12px 32px rgb(0 0 0 / 14%);
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #fff, #f4f7fc);
+  box-shadow: 0 12px 32px rgb(16 26 51 / 8%);
   transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
 
 .service:hover,
 .contact-card:hover {
   transform: translateY(-6px);
-  border-color: rgb(213 179 106 / 68%);
-  box-shadow: 0 20px 42px rgb(0 0 0 / 24%);
+  border-color: rgb(189 149 65 / 68%);
+  box-shadow: 0 20px 42px rgb(16 26 51 / 14%);
 }
 
 .service .symbol {
-  color: #e3c781;
+  color: var(--gold-dark);
 }
 
 .cta {
-  border: 1px solid rgb(213 179 106 / 42%);
-  background: linear-gradient(115deg, #172744, #101a2c);
-  box-shadow: 0 20px 50px rgb(0 0 0 / 22%);
+  border: 1px solid rgb(189 149 65 / 55%);
+  background: linear-gradient(115deg, #172747, #101a33);
+  box-shadow: 0 20px 50px rgb(16 26 51 / 18%);
 }
 
 .cta p {
-  color: #c5ceda;
+  color: #d6deed;
 }
 
 footer {
-  background: #070d18;
-  color: #aab6c8;
-  border-top: 1px solid #29364d;
+  background: #0c152a;
+  color: #d6deed;
+  border-top: 1px solid #263756;
 }
 
 footer strong {
@@ -347,12 +347,12 @@ footer strong {
 }
 
 .auth-logout {
-  border-color: rgb(213 179 106 / 65%);
-  color: #e3c781;
+  border-color: rgb(189 149 65 / 65%);
+  color: var(--gold-dark);
 }
 
 .auth-logout:hover {
-  background: rgb(213 179 106 / 10%);
+  background: rgb(189 149 65 / 10%);
 }
 
 .login-modal,
@@ -362,13 +362,13 @@ footer strong {
 
 .login-box,
 .appointment-dialog__card {
-  border-color: rgb(213 179 106 / 38%);
-  background: linear-gradient(145deg, #14213a, #0d1627);
-  color: #f4f6fb;
+  border-color: var(--line);
+  background: #fbfcff;
+  color: var(--ink);
 }
 
 .login-box {
-  box-shadow: 0 30px 90px rgb(0 0 0 / 55%);
+  box-shadow: 0 30px 70px rgb(10 19 39 / 24%);
   animation: login-box-enter 700ms cubic-bezier(.2, .75, .25, 1) both;
 }
 
@@ -378,34 +378,34 @@ footer strong {
 
 .login-box h2,
 .appointment-dialog__card h2 {
-  color: #e3c781;
+  color: var(--gold-dark);
 }
 
 .login-box label,
 .appointment-form label {
-  color: #d6deeb;
+  color: #35435e;
 }
 
 .login-box input,
 .appointment-form input,
 .appointment-form select,
 .appointment-form textarea {
-  border-color: #36445c;
-  background: #0b1220;
-  color: #f4f6fb;
+  border-color: var(--line);
+  background: #fff;
+  color: var(--ink);
 }
 
 .login-box input:focus,
 .appointment-form input:focus,
 .appointment-form select:focus,
 .appointment-form textarea:focus {
-  border-color: #d5b36a;
-  box-shadow: 0 0 0 3px rgb(213 179 106 / 16%);
+  border-color: #526b98;
+  box-shadow: 0 0 0 3px rgb(82 107 152 / 14%);
 }
 
 .appointment-dialog__card > p,
 .appointment-dialog__close {
-  color: #aab6c8;
+  color: var(--muted);
 }
 
 .google-login {
