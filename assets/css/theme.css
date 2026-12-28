@@ -1,10 +1,10 @@
 :root {
-  --wine: #263b5b;
-  --wine2: #3a557d;
-  --cream: #263b5b;
+  --wine: #14243f;
+  --wine2: #20385d;
+  --cream: #14243f;
   --ink: #f4f6fb;
   --muted: #c3cede;
-  --line: #526b8d;
+  --line: #405675;
   --gold: #d5b36a;
   --gold-dark: #e3c781;
   color-scheme: dark;
@@ -15,12 +15,12 @@ html {
 }
 
 body {
-  background: #263b5b;
+  background: #14243f;
   color: #f4f6fb;
 }
 
 .top {
-  background: #1e3150;
+  background: #101b2d;
   color: #d6deeb;
 }
 
@@ -114,7 +114,7 @@ body {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 82% 24%, rgb(213 179 106 / 10%), transparent 34%),
-    linear-gradient(120deg, #263b5b 12%, #30496c 68%, #3b5780);
+    linear-gradient(120deg, #14243f 12%, #1a2d4c 68%, #20385d);
 }
 
 .hero::before {
@@ -177,11 +177,11 @@ body {
 }
 
 .section {
-  background: #263b5b;
+  background: #14243f;
 }
 
 .section.white {
-  background: #31496c;
+  background: #1a2d4c;
 }
 
 .section h2,
@@ -236,9 +236,9 @@ body {
   min-width: 0;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid #526b8d;
+  border: 1px solid #405675;
   border-radius: 14px;
-  background: linear-gradient(145deg, #3a5680, #31496c);
+  background: linear-gradient(145deg, #20385d, #1a2d4c);
   color: #f4f6fb;
   text-align: left;
   text-decoration: none;
@@ -306,7 +306,7 @@ body {
   padding: 62px 0 68px;
   background:
     radial-gradient(ellipse at 82% 24%, rgb(213 179 106 / 10%), transparent 34%),
-    linear-gradient(120deg, #263b5b 12%, #30496c 68%, #3b5780);
+    linear-gradient(120deg, #14243f 12%, #1a2d4c 68%, #20385d);
 }
 
 .service-detail-hero h1 {
@@ -339,9 +339,9 @@ body {
 
 .service-treatment {
   overflow: hidden;
-  border: 1px solid #526b8d;
+  border: 1px solid #405675;
   border-radius: 14px;
-  background: linear-gradient(145deg, #3a5680, #31496c);
+  background: linear-gradient(145deg, #20385d, #1a2d4c);
 }
 
 .service-treatment img {
@@ -374,7 +374,7 @@ body {
   min-height: 330px;
   gap: 8px;
   padding: 12px;
-  background: #2a4164;
+  background: #101b2d;
 }
 
 .service-gallery__item {
@@ -391,7 +391,7 @@ body {
   overflow: hidden;
   background:
     radial-gradient(ellipse at 70% 25%, rgb(213 179 106 / 18%), transparent 48%),
-    linear-gradient(145deg, #3a5680, #2c4367 72%);
+    linear-gradient(145deg, #20385d, #14243f 72%);
 }
 
 .service-gallery__item:first-child {
@@ -419,13 +419,13 @@ body {
 .service--hair .service-gallery__item {
   background:
     radial-gradient(ellipse at 30% 28%, rgb(213 179 106 / 16%), transparent 48%),
-    linear-gradient(145deg, #3b5982, #2c4367 72%);
+    linear-gradient(145deg, #20385d, #14243f 72%);
 }
 
 .service--laser .service-gallery__item {
   background:
     radial-gradient(ellipse at 72% 35%, rgb(101 143 191 / 24%), transparent 48%),
-    linear-gradient(145deg, #45658f, #31496c 72%);
+    linear-gradient(145deg, #29466e, #1a2d4c 72%);
 }
 
 .service-gallery__item span,
@@ -476,8 +476,8 @@ body {
 
 .service,
 .contact-card {
-  border: 1px solid #526b8d;
-  background: linear-gradient(145deg, #3a5680, #31496c);
+  border: 1px solid #405675;
+  background: linear-gradient(145deg, #20385d, #1a2d4c);
   box-shadow: 0 12px 32px rgb(0 0 0 / 12%);
   transition: border-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
 }
@@ -495,7 +495,7 @@ body {
 
 .cta {
   border: 1px solid rgb(213 179 106 / 42%);
-  background: linear-gradient(115deg, #3a5680, #263b5b);
+  background: linear-gradient(115deg, #20385d, #14243f);
   box-shadow: 0 20px 50px rgb(0 0 0 / 18%);
 }
 
@@ -504,9 +504,9 @@ body {
 }
 
 footer {
-  background: #1e3150;
+  background: #101b2d;
   color: #d6deeb;
-  border-top: 1px solid #526b8d;
+  border-top: 1px solid #405675;
 }
 
 footer strong {
@@ -533,7 +533,7 @@ footer strong {
 .login-box,
 .appointment-dialog__card {
   border-color: rgb(213 179 106 / 38%);
-  background: linear-gradient(145deg, #3a5680, #263b5b);
+  background: linear-gradient(145deg, #20385d, #14243f);
   color: #f4f6fb;
 }
 
@@ -560,8 +560,8 @@ footer strong {
 .appointment-form input,
 .appointment-form select,
 .appointment-form textarea {
-  border-color: #526b8d;
-  background: #2a4164;
+  border-color: #405675;
+  background: #101b2d;
   color: #f4f6fb;
 }
 
