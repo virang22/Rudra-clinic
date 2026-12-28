@@ -1,0 +1,92 @@
+:root {
+  --wine: #14213d;
+  --wine2: #2b416b;
+  --cream: #f3f6fb;
+  --ink: #172033;
+  --muted: #647087;
+  --line: #dce3ef;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+}
+
+.top,
+.cta {
+  background: #101a33;
+}
+
+.nav {
+  background: #fbfcff;
+  border-color: var(--line);
+}
+
+.links {
+  color: #35435e;
+}
+
+.hero {
+  background:
+    radial-gradient(circle at 85% 25%, #dce5f3 0, transparent 30%),
+    linear-gradient(115deg, #f3f6fb, #e8eef8);
+}
+
+.hero-visual {
+  background: linear-gradient(145deg, #20365e, #8498b8 55%, #30496f);
+  box-shadow: 0 22px 55px rgb(16 26 51 / 14%);
+}
+
+.visual-card {
+  box-shadow: 0 10px 30px rgb(16 26 51 / 12%);
+}
+
+.section.white,
+.service,
+.contact-card {
+  background: #fbfcff;
+}
+
+.doctor-photo {
+  box-shadow: 0 10px 24px rgb(16 26 51 / 12%);
+}
+
+.cta p {
+  color: #d6deed;
+}
+
+footer {
+  background: #0c152a;
+  color: #d6deed;
+}
+
+.login-modal,
+.appointment-dialog {
+  background: rgb(10 19 39 / 74%);
+}
+
+.login-box,
+.appointment-dialog__card {
+  background: #fbfcff;
+  border-color: var(--line);
+}
+
+.login-box {
+  box-shadow: 0 30px 70px rgb(10 19 39 / 24%);
+}
+
+.login-box input,
+.appointment-form input,
+.appointment-form select,
+.appointment-form textarea {
+  border-color: var(--line);
+  color: var(--ink);
+}
+
+.login-box input:focus,
+.appointment-form input:focus,
+.appointment-form select:focus,
+.appointment-form textarea:focus {
+  border-color: #526b98;
+  box-shadow: 0 0 0 3px rgb(82 107 152 / 14%);
+}
