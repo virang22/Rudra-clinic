@@ -38,7 +38,11 @@ body {
 }
 
 .visual-card {
-  box-shadow: 0 10px 30px rgb(16 26 51 / 12%);
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
 }
 
 .section.white,
