@@ -28,6 +28,7 @@ body {
   background: rgb(11 18 32 / 96%);
   border-color: #29364d;
   backdrop-filter: blur(16px);
+  animation: nav-enter 700ms ease-out both;
 }
 
 .brand {
@@ -100,6 +101,14 @@ body {
   z-index: 1;
 }
 
+.hero-grid > :first-child {
+  animation: hero-copy-enter 900ms cubic-bezier(.2, .75, .25, 1) 100ms both;
+}
+
+.hero-grid > :nth-child(2) {
+  animation: hero-visual-enter 1000ms cubic-bezier(.2, .75, .25, 1) 250ms both, visual-float 7s ease-in-out 1.25s infinite;
+}
+
 .hero h1 {
   color: #fff;
 }
@@ -126,10 +135,16 @@ body {
 .visual-card strong {
   color: #fff;
   text-shadow: 0 2px 24px rgb(0 0 0 / 28%);
+  animation: logo-copy-enter 700ms ease-out 550ms both;
 }
 
 .visual-card span {
   color: #e3c781;
+  animation: logo-copy-enter 700ms ease-out 680ms both;
+}
+
+.visual-card .monogram {
+  animation: logo-reveal 850ms cubic-bezier(.2, .75, .25, 1) 420ms both;
 }
 
 .section {
@@ -231,6 +246,11 @@ footer strong {
 
 .login-box {
   box-shadow: 0 30px 90px rgb(0 0 0 / 55%);
+  animation: login-box-enter 700ms cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.login-box > img {
+  animation: logo-reveal 800ms cubic-bezier(.2, .75, .25, 1) 160ms both;
 }
 
 .login-box h2,
@@ -298,9 +318,39 @@ footer strong {
   transition-delay: 180ms;
 }
 
+@keyframes nav-enter {
+  from { opacity: 0; transform: translateY(-18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-copy-enter {
+  from { opacity: 0; transform: translateY(38px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes hero-visual-enter {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+@keyframes logo-reveal {
+  from { opacity: 0; transform: scale(.72); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes logo-copy-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes login-box-enter {
+  from { opacity: 0; transform: translateY(24px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
 @keyframes visual-float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-12px); }
 }
 
 @media (max-width: 760px) {

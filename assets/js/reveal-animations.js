@@ -1,6 +1,6 @@
 (() => {
   const targets = document.querySelectorAll(
-    '.hero-grid > *, .section, .cta, .service, .contact-card'
+    '.section, .cta, .service, .contact-card'
   );
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
