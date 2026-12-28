@@ -59,7 +59,10 @@ body {
 .links a,
 .brand,
 .lang,
-.btn {
+.btn,
+.auth-logout,
+.google-login,
+.wa {
   transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
 }
 
@@ -69,9 +72,14 @@ body {
 }
 
 .lang,
-.btn {
-  border-color: rgb(213 179 106 / 65%);
-  color: #f4f6fb;
+.btn,
+.auth-logout,
+.google-login,
+.wa {
+  border: 1px solid #d5b36a;
+  border-radius: 999px;
+  background: #d5b36a;
+  color: #14243f;
 }
 
 .nav .lang {
@@ -79,8 +87,13 @@ body {
 }
 
 .lang:hover,
-.btn:hover {
+.btn:hover,
+.auth-logout:hover,
+.google-login:hover,
+.wa:hover {
   border-color: #e3c781;
+  background: #e3c781;
+  color: #14243f;
   transform: translateY(-2px);
 }
 
@@ -359,16 +372,15 @@ footer strong {
 }
 
 .wa {
+  border: 1px solid #d5b36a;
+  border-radius: 999px;
+  background: #d5b36a;
+  color: #14243f;
   box-shadow: 0 10px 28px rgb(0 0 0 / 32%);
 }
 
 .auth-logout {
-  border-color: rgb(213 179 106 / 65%);
-  color: #f4f6fb;
-}
-
-.auth-logout:hover {
-  background: rgb(213 179 106 / 10%);
+  font-weight: 700;
 }
 
 .login-modal,
@@ -429,7 +441,6 @@ footer strong {
 }
 
 .google-login:hover {
-  transform: translateY(-2px);
   box-shadow: 0 8px 20px rgb(0 0 0 / 18%);
 }
 
