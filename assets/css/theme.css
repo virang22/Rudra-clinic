@@ -25,18 +25,18 @@ body {
 }
 
 .nav {
-  background: rgb(26 45 76 / 96%);
-  border-color: #405675;
+  background: rgb(196 211 231 / 98%);
+  border-color: #8296b2;
   backdrop-filter: blur(16px);
   animation: nav-enter 700ms ease-out both;
 }
 
 .brand {
-  color: #f4f6fb;
+  color: #14213d;
 }
 
 .brand small {
-  color: #d5b36a;
+  color: #795a1b;
 }
 
 .eyebrow {
@@ -45,6 +45,15 @@ body {
 
 .links {
   color: #d6deeb;
+}
+
+.nav .links a {
+  color: #14213d;
+}
+
+.nav .links a:hover,
+.nav .brand:hover {
+  color: #29466e;
 }
 
 .links a,
@@ -63,6 +72,10 @@ body {
 .btn {
   border-color: rgb(213 179 106 / 65%);
   color: #f4f6fb;
+}
+
+.nav .lang {
+  color: #14213d;
 }
 
 .lang:hover,
