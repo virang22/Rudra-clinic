@@ -29,7 +29,7 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir public
-          cp index.html login.html public/
+          cp index.html login.html skin.html hair.html laser.html public/
           cp -R assets public/assets
           touch public/.nojekyll
       - name: Upload Pages artifact
