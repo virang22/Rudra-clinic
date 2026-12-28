@@ -67,8 +67,8 @@ nav a { color:#41534c; text-decoration:none; font-size:.86rem; font-weight:600; 
 .service-icon { width:48px; height:48px; display:grid; place-items:center; border:1px solid #d7ddD6; border-radius:50%; color:#b28a50; font-size:1.25rem; }
 .service-grid h3 { margin:28px 0 12px; font-family:'Cormorant Garamond',serif; font-size:1.7rem; }
 .service-grid p { min-height:72px; color:#738078; line-height:1.65; font-size:.84rem; }
-.service-grid button { margin-top:12px; border:0; border-bottom:1px solid #ccd5ce; padding:0 0 7px; background:none; color:var(--green); cursor:pointer; font-size:.78rem; font-weight:700; }
-.service-grid button span { margin-left:12px; }
+.service-grid a { display:inline-block; margin-top:12px; border-bottom:1px solid #ccd5ce; padding:0 0 7px; color:var(--green); text-decoration:none; font-size:.78rem; font-weight:700; }
+.service-grid a span { margin-left:12px; }
 .contact-section { padding:78px 0; background:var(--green); color:white; }
 .contact-grid { display:flex; align-items:center; justify-content:space-between; }
 .contact-section .eyebrow { color:#d2b47e; }

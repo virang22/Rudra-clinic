@@ -75,7 +75,7 @@
             <span class="service-icon">{{ service.icon }}</span>
             <h3>{{ language === 'en' ? service.title : service.gujarati }}</h3>
             <p>{{ language === 'en' ? service.text : service.guText }}</p>
-            <button type="button" (click)="openBooking()">{{ language === 'en' ? 'Enquire' : 'જાણ કરો' }} <span>→</span></button>
+            <a [href]="service.page">{{ language === 'en' ? 'View treatments' : 'સારવાર જુઓ' }} <span>→</span></a>
           </article>
         }
       </div>

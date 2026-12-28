@@ -24,9 +24,9 @@ export class App {
   };
 
   services = [
-    { icon: '✦', title: 'Skin Care', gujarati: 'ત્વચાની સંભાળ', text: 'Personalised consultation for acne, pigmentation, allergies and everyday skin health.', guText: 'મુહાંસા, રંગછટા, એલર્જી અને રોજિંદા ત્વચા સ્વાસ્થ્ય માટે વ્યક્તિગત પરામર્શ.' },
-    { icon: '⌁', title: 'Hair Care', gujarati: 'વાળની સંભાળ', text: 'Assessment and care plans for hair fall, dandruff and scalp concerns.', guText: 'વાળ ખરવા, ખરજવું અને માથાની ત્વચાની સમસ્યાઓ માટે મૂલ્યાંકન અને કાળજી યોજના.' },
-    { icon: '◌', title: 'Laser Care', gujarati: 'લેસર સંભાળ', text: 'Guidance on suitable laser services and safe, informed treatment options.', guText: 'યોગ્ય લેસર સેવાઓ અને સલામત સારવાર વિકલ્પો વિશે માર્ગદર્શન.' }
+    { icon: '✦', title: 'Skin Care', gujarati: 'ત્વચાની સંભાળ', text: 'Personalised consultation for acne, pigmentation, allergies and everyday skin health.', guText: 'મુહાંસા, રંગછટા, એલર્જી અને રોજિંદા ત્વચા સ્વાસ્થ્ય માટે વ્યક્તિગત પરામર્શ.', page: 'skin.html' },
+    { icon: '⌁', title: 'Hair Care', gujarati: 'વાળની સંભાળ', text: 'Assessment and care plans for hair fall, dandruff and scalp concerns.', guText: 'વાળ ખરવા, ખરજવું અને માથાની ત્વચાની સમસ્યાઓ માટે મૂલ્યાંકન અને કાળજી યોજના.', page: 'hair.html' },
+    { icon: '◌', title: 'Laser Care', gujarati: 'લેસર સંભાળ', text: 'Guidance on suitable laser services and safe, informed treatment options.', guText: 'યોગ્ય લેસર સેવાઓ અને સલામત સારવાર વિકલ્પો વિશે માર્ગદર્શન.', page: 'laser.html' }
   ];
 
   toggleLanguage() {
