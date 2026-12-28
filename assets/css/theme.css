@@ -180,6 +180,101 @@ body {
   perspective: 900px;
 }
 
+.services--stacked {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 26px;
+  margin-top: 42px;
+}
+
+.services--stacked .service {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  min-height: 330px;
+  padding: 0;
+  overflow: hidden;
+  text-align: left;
+}
+
+.service-photo-slot {
+  position: relative;
+  display: flex;
+  min-height: 330px;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 30px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 25%, rgb(213 179 106 / 18%), transparent 48%),
+    linear-gradient(145deg, #1d3151, #111b2d 72%);
+}
+
+.service-photo-slot::after {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(213 179 106 / 24%);
+  content: "";
+  pointer-events: none;
+}
+
+.service--hair .service-photo-slot {
+  background:
+    radial-gradient(ellipse at 30% 28%, rgb(213 179 106 / 16%), transparent 48%),
+    linear-gradient(145deg, #152944, #101a2b 72%);
+}
+
+.service--laser .service-photo-slot {
+  background:
+    radial-gradient(ellipse at 72% 35%, rgb(101 143 191 / 24%), transparent 48%),
+    linear-gradient(145deg, #203657, #111b2d 72%);
+}
+
+.service-photo-slot__number {
+  position: absolute;
+  top: 28px;
+  left: 30px;
+  color: #e3c781;
+  font-size: .75rem;
+  letter-spacing: .18em;
+}
+
+.service-photo-slot strong {
+  color: #f4f6fb;
+  font: 500 clamp(1.7rem, 3vw, 2.5rem)/1.1 Georgia, serif;
+  letter-spacing: .04em;
+}
+
+.service-photo-slot small {
+  color: #e3c781;
+  font-size: .68rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+
+.service-content {
+  align-self: center;
+  padding: 38px clamp(24px, 5vw, 56px);
+}
+
+.service-content h3 {
+  margin-top: 12px;
+}
+
+.service-content p {
+  max-width: 420px;
+  line-height: 1.8;
+}
+
+.service--hair .service-photo-slot {
+  order: 2;
+}
+
+.service--hair .service-content {
+  order: 1;
+}
+
 .service,
 .contact-card {
   border: 1px solid #29364d;
@@ -356,6 +451,33 @@ footer strong {
 @media (max-width: 760px) {
   .hero-visual {
     animation-duration: 8s;
+  }
+
+  .services--stacked .service {
+    grid-template-columns: 1fr;
+  }
+
+  .service-photo-slot {
+    min-height: 230px;
+    padding: 24px;
+  }
+
+  .service-photo-slot__number {
+    top: 22px;
+    left: 24px;
+  }
+
+  .service-photo-slot::after {
+    inset: 10px;
+  }
+
+  .service--hair .service-photo-slot,
+  .service--hair .service-content {
+    order: initial;
+  }
+
+  .service-content {
+    padding: 26px;
   }
 
   .service:hover,
