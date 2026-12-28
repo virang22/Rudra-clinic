@@ -5,6 +5,8 @@
   --ink: #172033;
   --muted: #647087;
   --line: #dce3ef;
+  --gold: #bd9541;
+  --gold-dark: #795a1b;
 }
 
 body {
@@ -26,6 +28,21 @@ body {
   color: #35435e;
 }
 
+.brand small,
+.eyebrow {
+  color: var(--gold-dark);
+}
+
+.lang,
+.btn {
+  border-color: var(--gold);
+}
+
+.btn.primary,
+.cta .btn {
+  border-color: var(--gold);
+}
+
 .hero {
   background:
     radial-gradient(circle at 85% 25%, #dce5f3 0, transparent 30%),
@@ -34,6 +51,7 @@ body {
 
 .hero-visual {
   background: linear-gradient(145deg, #edf4ff, #d9e8fb 55%, #c6daf3);
+  border: 1px solid rgb(189 149 65 / 72%);
   box-shadow: 0 22px 55px rgb(44 73 117 / 14%);
 }
 
@@ -50,7 +68,11 @@ body {
 }
 
 .visual-card span {
-  color: #101a33;
+  color: var(--gold-dark);
+}
+
+.service .symbol {
+  color: var(--gold-dark);
 }
 
 .section.white,
