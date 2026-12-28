@@ -21,7 +21,7 @@ body {
 
 .top {
   background: #14243f;
-  color: #d5b36a;
+  color: #d6deeb;
 }
 
 .nav {
@@ -35,9 +35,12 @@ body {
   color: #f4f6fb;
 }
 
-.brand small,
-.eyebrow {
+.brand small {
   color: #d5b36a;
+}
+
+.eyebrow {
+  color: #c3cede;
 }
 
 .links {
@@ -53,13 +56,13 @@ body {
 
 .links a:hover,
 .brand:hover {
-  color: #e3c781;
+  color: #f4f6fb;
 }
 
 .lang,
 .btn {
   border-color: rgb(213 179 106 / 65%);
-  color: #e3c781;
+  color: #f4f6fb;
 }
 
 .lang:hover,
@@ -348,7 +351,7 @@ footer strong {
 
 .auth-logout {
   border-color: rgb(213 179 106 / 65%);
-  color: #e3c781;
+  color: #f4f6fb;
 }
 
 .auth-logout:hover {
