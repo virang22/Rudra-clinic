@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, OnDestroy } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HttpClient } from '@angular/common/http';
 
@@ -8,8 +8,10 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
-export class App {
+export class App implements OnDestroy {
   private http = inject(HttpClient);
+  private socialInterval?: ReturnType<typeof setInterval>;
+  instagramActive = false;
   language: 'en' | 'gu' = 'en';
   menuOpen = false;
   bookingOpen = false;
@@ -28,6 +30,16 @@ export class App {
     { icon: '⌁', title: 'Hair Care', gujarati: 'વાળની સંભાળ', text: 'Assessment and care plans for hair fall, dandruff and scalp concerns.', guText: 'વાળ ખરવા, ખરજવું અને માથાની ત્વચાની સમસ્યાઓ માટે મૂલ્યાંકન અને કાળજી યોજના.', page: 'hair.html' },
     { icon: '◌', title: 'Laser Care', gujarati: 'લેસર સંભાળ', text: 'Guidance on suitable laser services and safe, informed treatment options.', guText: 'યોગ્ય લેસર સેવાઓ અને સલામત સારવાર વિકલ્પો વિશે માર્ગદર્શન.', page: 'laser.html' }
   ];
+
+  constructor() {
+    this.socialInterval = setInterval(() => {
+      this.instagramActive = !this.instagramActive;
+    }, 2000);
+  }
+
+  ngOnDestroy() {
+    if (this.socialInterval) clearInterval(this.socialInterval);
+  }
 
   toggleLanguage() {
     this.language = this.language === 'en' ? 'gu' : 'en';

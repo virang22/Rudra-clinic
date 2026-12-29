@@ -521,6 +521,50 @@ footer strong {
   box-shadow: 0 10px 28px rgb(0 0 0 / 32%);
 }
 
+.social-flip {
+  position: fixed;
+  z-index: 25;
+  right: 18px;
+  bottom: 18px;
+  width: 54px;
+  height: 54px;
+  perspective: 600px;
+}
+
+.social-flip__link {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid #d5b36a;
+  border-radius: 50%;
+  background: #d5b36a;
+  color: #14243f;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 32%);
+  opacity: 0;
+  transform: rotateY(90deg) scale(.86);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms ease;
+}
+
+.social-flip__link.is-active {
+  opacity: 1;
+  transform: rotateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.social-flip__link:hover {
+  background: #e3c781;
+  border-color: #e3c781;
+  transform: translateX(-3px);
+}
+
+.social-flip__link svg {
+  width: 26px;
+  height: 26px;
+  fill: currentColor;
+}
+
 .instagram-float {
   position: fixed;
   z-index: 25;
@@ -680,10 +724,16 @@ footer strong {
     animation-duration: 8s;
   }
 
-  .instagram-float {
+  .social-flip {
     right: 12px;
+    bottom: 12px;
     width: 48px;
     height: 48px;
+  }
+
+  .social-flip__link svg {
+    width: 23px;
+    height: 23px;
   }
 
   .services--stacked .service {
