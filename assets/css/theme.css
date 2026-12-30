@@ -288,7 +288,7 @@ body {
   opacity: 1;
   clip-path: var(--shard-path);
   transform: translate(0, 0) rotate(0) scale(1);
-  transition: opacity 420ms ease, transform 420ms cubic-bezier(.2, .75, .25, 1);
+  transition: opacity 850ms ease, transform 850ms cubic-bezier(.2, .75, .25, 1);
 }
 
 .service-category__shards.is-shattering .glass-shard {
