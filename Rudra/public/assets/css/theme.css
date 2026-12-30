@@ -260,6 +260,11 @@ body {
   width: 100%;
   aspect-ratio: 1.55;
   object-fit: cover;
+  transition: opacity 300ms ease;
+}
+
+.service-category > img.is-changing {
+  opacity: 0.35;
 }
 
 .service-category__body {

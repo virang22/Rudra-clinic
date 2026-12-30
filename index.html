@@ -10,7 +10,7 @@
 </style>
 <link rel="stylesheet" href="assets/css/supabase.css">
 <link rel="stylesheet" href="assets/css/mobile.css">
-<link rel="stylesheet" href="assets/css/theme.css?v=25">
+<link rel="stylesheet" href="assets/css/theme.css?v=26">
 </head>
 <body>
 <div class="top"><div class="wrap"><span data-en="Skin • Hair • Laser care" data-gu="ત્વચા • વાળ • લેસર સંભાળ">Skin • Hair • Laser care</span><span>Appointments: +91 89807 08036</span></div></div>
@@ -38,6 +38,25 @@
 <script>
 let gu=false;const btn=document.getElementById('langBtn');btn.addEventListener('click',()=>{gu=!gu;document.documentElement.lang=gu?'gu':'en';document.querySelectorAll('[data-en]').forEach(el=>{el.textContent=gu?el.dataset.gu:el.dataset.en});btn.textContent=gu?'English':'ગુજરાતી'});document.getElementById('year').textContent=new Date().getFullYear();
 const socialLinks=[...document.querySelectorAll('.social-flip__link')];let socialIndex=0;setInterval(()=>{socialLinks[socialIndex].classList.remove('is-active');socialIndex=(socialIndex+1)%socialLinks.length;socialLinks[socialIndex].classList.add('is-active');},2000);
+const treatmentImages={
+  'service-category--skin':['assets/images/services/skin-acne-scar.png','assets/images/services/skin-hydra-facial.jpg','assets/images/services/skin-glutathione.png'],
+  'service-category--hair':['assets/images/services/hair-fall.jpg','assets/images/services/hair-dandruff.jpg','assets/images/services/hair-prp.jpg'],
+  'service-category--laser':['assets/images/services/laser-full-body-hair-reduction.jpg','assets/images/services/laser-carbon-facial.jpg','assets/images/services/laser-tattoo-removal.jpg']
+};
+document.querySelectorAll('.service-category').forEach(card=>{
+  const image=card.querySelector(':scope > img');
+  const images=treatmentImages[Object.keys(treatmentImages).find(name=>card.classList.contains(name))];
+  if(!image||!images) return;
+  let imageIndex=0;
+  setInterval(()=>{
+    image.classList.add('is-changing');
+    setTimeout(()=>{
+      imageIndex=(imageIndex+1)%images.length;
+      image.src=images[imageIndex];
+      image.classList.remove('is-changing');
+    },300);
+  },2000);
+});
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="assets/js/supabase-config.js" defer></script>
