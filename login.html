@@ -84,8 +84,8 @@ document.querySelectorAll('.service-category').forEach(card=>{
     shards.classList.add('is-shattering');
     setTimeout(()=>{
       imageIndex=(imageIndex+1)%images.length;
-      image.src=images[imageIndex];
       image.onload=()=>{image.classList.remove('is-changing');shards.classList.add('is-hidden');};
+      image.src=images[imageIndex];
       shards.classList.remove('is-shattering');
     },420);
   },2000);
