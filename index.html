@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta name="google-site-verification" content="iyOLvKWyIthDpNzgLA8XzgLvylJxu8NRHf6zztFJV_k" />
@@ -47,14 +47,47 @@ document.querySelectorAll('.service-category').forEach(card=>{
   const image=card.querySelector(':scope > img');
   const images=treatmentImages[Object.keys(treatmentImages).find(name=>card.classList.contains(name))];
   if(!image||!images) return;
+  const shards=document.createElement('div');
+  shards.className='service-category__shards';
+  const paths=[
+    'polygon(0 0,34% 0,31% 34%,0 31%)',
+    'polygon(34% 0,67% 0,69% 34%,31% 34%)',
+    'polygon(67% 0,100% 0,100% 31%,69% 34%)',
+    'polygon(0 31%,31% 34%,34% 67%,0 69%)',
+    'polygon(31% 34%,69% 34%,67% 67%,34% 67%)',
+    'polygon(69% 34%,100% 31%,100% 69%,67% 67%)',
+    'polygon(0 69%,34% 67%,31% 100%,0 100%)',
+    'polygon(34% 67%,67% 67%,69% 100%,31% 100%)',
+    'polygon(67% 67%,100% 69%,100% 100%,69% 100%)'
+  ];
+  const positions=['0% 0%','50% 0%','100% 0%','0% 50%','50% 50%','100% 50%','0% 100%','50% 100%','100% 100%'];
+  const directions=[[-28,-24,-12],[0,-32,4],[28,-24,14],[-34,0,-8],[0,0,12],[34,0,-14],[-28,24,-10],[0,32,8],[28,24,12]];
+  paths.forEach((path,index)=>{
+    const shard=document.createElement('span');
+    shard.className='glass-shard';
+    shard.style.setProperty('--shard-path',path);
+    shard.style.setProperty('--shard-x',positions[index].split(' ')[0]);
+    shard.style.setProperty('--shard-y',positions[index].split(' ')[1]);
+    shard.style.setProperty('--shard-dx',directions[index][0]+'px');
+    shard.style.setProperty('--shard-dy',directions[index][1]+'px');
+    shard.style.setProperty('--shard-rotation',directions[index][2]+'deg');
+    shards.appendChild(shard);
+  });
+  card.insertBefore(shards,image.nextSibling);
+  shards.classList.add('is-hidden');
   let imageIndex=0;
   setInterval(()=>{
+    const currentImage=image.src;
+    shards.querySelectorAll('.glass-shard').forEach(shard=>shard.style.setProperty('--shard-image',`url("${currentImage}")`));
+    shards.classList.remove('is-hidden');
     image.classList.add('is-changing');
+    shards.classList.add('is-shattering');
     setTimeout(()=>{
       imageIndex=(imageIndex+1)%images.length;
       image.src=images[imageIndex];
-      image.classList.remove('is-changing');
-    },180);
+      image.onload=()=>{image.classList.remove('is-changing');shards.classList.add('is-hidden');};
+      shards.classList.remove('is-shattering');
+    },420);
   },2000);
 });
 </script>

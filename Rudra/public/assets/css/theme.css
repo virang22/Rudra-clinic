@@ -232,6 +232,7 @@ body {
 }
 
 .service-category {
+  position: relative;
   display: flex;
   min-width: 0;
   flex-direction: column;
@@ -260,14 +261,43 @@ body {
   width: 100%;
   aspect-ratio: 1.55;
   object-fit: cover;
-  backface-visibility: hidden;
-  transform-origin: center;
-  transition: opacity 180ms ease, transform 180ms ease;
+  transition: opacity 300ms ease;
 }
 
 .service-category > img.is-changing {
-  opacity: 0.15;
-  transform: rotateY(90deg) scale(.98);
+  opacity: 0;
+}
+
+.service-category__shards {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 2;
+  width: 100%;
+  aspect-ratio: 1.55;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.glass-shard {
+  position: absolute;
+  inset: 0;
+  background-image: var(--shard-image);
+  background-size: 300% 300%;
+  background-position: var(--shard-x) var(--shard-y);
+  opacity: 1;
+  clip-path: var(--shard-path);
+  transform: translate(0, 0) rotate(0) scale(1);
+  transition: opacity 420ms ease, transform 420ms cubic-bezier(.2, .75, .25, 1);
+}
+
+.service-category__shards.is-shattering .glass-shard {
+  opacity: 0;
+  transform: translate(var(--shard-dx), var(--shard-dy)) rotate(var(--shard-rotation)) scale(.72);
+}
+
+.service-category__shards.is-hidden {
+  opacity: 0;
 }
 
 .service-category__body {
