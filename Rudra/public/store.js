@@ -1,4 +1,5 @@
 const api = location.origin;
+const supabase = window.rudraSupabase;
 const state = {
   products: [],
   cart: JSON.parse(localStorage.getItem('rudra-cart') || '[]'),
@@ -9,6 +10,16 @@ const state = {
 
 const money = value => `Rs. ${Number(value || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const el = id => document.getElementById(id);
+
+supabase.auth.onAuthStateChange((event, session) => {
+  if (event === 'SIGNED_IN' && session?.user) {
+    supabase.from('store_customers').upsert({
+      id: session.user.id,
+      name: session.user.user_metadata.full_name || 'Customer',
+      email: session.user.email
+    });
+  }
+});
 
 function message(text) {
   el('message').textContent = text;
@@ -38,9 +49,15 @@ async function loadProducts() {
   if (category) params.set('category', category);
   if (sort) params.set('sort', sort);
   try {
-    const response = await fetch(`${api}/api/products?${params}`);
-    if (!response.ok) throw new Error('Products are unavailable');
-    state.products = await response.json();
+    let query = supabase.from('store_products').select('*').eq('active', true);
+    if (search) query = query.or(`name.ilike.%${search}%,description.ilike.%${search}%`);
+    if (category) query = query.eq('category', category);
+    query = sort === 'price-low' ? query.order('price', { ascending: true }) :
+      sort === 'price-high' ? query.order('price', { ascending: false }) :
+        sort === 'name' ? query.order('name') : query.order('created_at', { ascending: false });
+    const { data, error } = await query;
+    if (error) throw error;
+    state.products = data || [];
     renderProducts();
   } catch (error) {
     el('products').textContent = error.message;
@@ -69,12 +86,11 @@ function renderProducts() {
 }
 
 async function renderProduct(id) {
-  const response = await fetch(`${api}/api/products/${id}`);
-  if (!response.ok) {
+  const { data: product, error } = await supabase.from('store_products').select('*').eq('id', id).eq('active', true).maybeSingle();
+  if (error || !product) {
     el('productDetail').textContent = 'Product not found';
     return;
   }
-  const product = await response.json();
   const price = product.price * (1 - product.discount / 100);
   el('productDetail').innerHTML = `<div class="checkout-grid">
     <img src="${product.images[0]}" alt="${escapeHtml(product.name)}" style="width:100%;border-radius:14px">
@@ -149,54 +165,46 @@ el('checkoutForm').addEventListener('submit', async event => {
   if (!/^3[0-9]{5}$/.test(pin)) return message('Delivery is currently available within Gujarat PIN codes only.');
   if (!state.cart.length) return message('Your cart is empty.');
   try {
-    const response = await fetch(`${api}/api/orders`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ customer: data, items: state.cart, couponCode: data.couponCode, paymentMethod: 'cod' })
+    const { data: sessionData } = await supabase.auth.getSession();
+    if (!sessionData.session) {
+      location.href = '/login.html';
+      return;
+    }
+    const items = state.cart.map(item => ({ product_id: item.product, quantity: item.quantity }));
+    const { data: orderId, error } = await supabase.rpc('place_store_order', {
+      p_customer_name: data.name,
+      p_customer_phone: data.phone,
+      p_customer_email: data.email,
+      p_delivery_address: data.address,
+      p_pin_code: pin,
+      p_items: items,
+      p_coupon_code: data.couponCode || null
     });
-    const order = await response.json();
-    if (!response.ok) throw new Error(order.message || 'Could not place order');
+    if (error) throw error;
+    const { data: order, error: orderError } = await supabase
+      .from('store_orders')
+      .select('*')
+      .eq('id', orderId)
+      .single();
+    if (orderError) throw orderError;
     state.cart = [];
     saveCart();
-    const invoiceUrl = `${api}/api/orders/${order._id}/invoice-public/${order.invoiceToken}`;
-    el('checkout').innerHTML = `<div class="summary"><h1>Order placed</h1><p>Invoice: ${escapeHtml(order.invoiceNumber)}</p><a class="primary-btn" href="${invoiceUrl}" target="_blank">Download Invoice</a><p><a href="#shop">Continue shopping</a></p></div>`;
+    el('checkout').innerHTML = `<div class="summary"><h1>Order placed</h1><p>Invoice: ${escapeHtml(order.invoice_number)}</p><p>Non-GST COD order. Downloadable PDF invoice is available from your order history.</p><p><a href="#account">View order history</a> · <a href="#shop">Continue shopping</a></p></div>`;
   } catch (error) {
     message(error.message);
   }
 });
 
 async function renderAccount() {
-  el('accountBox').innerHTML = state.customerToken ? '<p>Loading account…</p>' : '<p>Google sign-in is required for saved addresses and order history.</p><div id="googleSignIn"></div>';
-  if (!state.customerToken) {
-    const config = await fetch(`${api}/api/public-config`).then(response => response.json());
-    if (!config.googleClientId) return;
-    const script = document.createElement('script');
-    script.src = 'https://accounts.google.com/gsi/client';
-    script.onload = () => google.accounts.id.initialize({
-      client_id: config.googleClientId,
-      callback: async credential => {
-        const response = await fetch(`${api}/api/auth/google`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ idToken: credential.credential })
-        });
-        const result = await response.json();
-        if (!response.ok) return message(result.message);
-        state.customerToken = result.token;
-        localStorage.setItem('rudra-customer-token', result.token);
-        state.customer = result.customer;
-        renderAccount();
-      }
-    });
-    document.head.appendChild(script);
-    setTimeout(() => google.accounts.id.renderButton(el('googleSignIn'), { theme: 'outline', size: 'large' }), 500);
-  } else {
-    const response = await fetch(`${api}/api/customer/profile`, { headers: { Authorization: `Bearer ${state.customerToken}` } });
-    if (response.ok) {
-      state.customer = await response.json();
-      el('accountBox').innerHTML = `<h2>${escapeHtml(state.customer.name)}</h2><p>${escapeHtml(state.customer.email)}</p><h3>Saved addresses</h3><pre>${escapeHtml(JSON.stringify(state.customer.addresses || [], null, 2))}</pre>`;
-    }
+  const { data: sessionData } = await supabase.auth.getSession();
+  if (!sessionData.session) {
+    el('accountBox').innerHTML = '<p>Sign in with Google to save addresses and view order history.</p><a class="primary-btn" href="/login.html">Continue with Google</a>';
+    return;
   }
+  const user = sessionData.session.user;
+  const { data: profile } = await supabase.from('store_customers').select('*').eq('id', user.id).maybeSingle();
+  const { data: orders } = await supabase.from('store_orders').select('id,invoice_number,total,status,created_at').eq('customer_id', user.id).order('created_at', { ascending: false });
+  el('accountBox').innerHTML = `<h2>${escapeHtml(profile?.name || user.user_metadata.full_name)}</h2><p>${escapeHtml(profile?.email || user.email)}</p><h3>Order history</h3>${(orders || []).map(order => `<p>${escapeHtml(order.invoice_number)} — ${money(order.total)} — ${escapeHtml(order.status)}</p>`).join('') || '<p>No orders yet.</p>'}`;
 }
 
 function renderWishlist() {
