@@ -209,7 +209,7 @@ begin
         v_discount := least(v_discount, v_coupon.max_discount);
       end if;
       v_discount := least(v_discount, v_subtotal);
-    end;
+    end if;
   end if;
 
   v_delivery := case when v_subtotal >= 999 then 0 else 79 end;
