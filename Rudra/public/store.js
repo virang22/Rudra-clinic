@@ -67,15 +67,15 @@ async function loadProducts() {
 function productCard(product) {
   const price = product.price * (1 - product.discount / 100);
   return `<article class="product-card">
-    <a href="#product/${product._id}"><img src="${product.images[0]}" alt="${escapeHtml(product.name)}"></a>
+    <a href="#product/${product.id}"><img src="${product.images[0]}" alt="${escapeHtml(product.name)}"></a>
     <div class="product-card__body">
       <span class="eyebrow">${escapeHtml(product.category)}</span>
       <h2>${escapeHtml(product.name)}</h2>
       <p>${escapeHtml(product.description)}</p>
-      <div class="price">${money(price)} ${product.discount ? `<del>${money(product.price)}</del>` : ''}</div>
+      <div class="price">${money(price)} ${product.discount_percent ? `<del>${money(product.price)}</del>` : ''}</div>
       <div class="card-actions">
-        <button onclick="addToCart('${product._id}')">Add to Cart</button>
-        <button class="secondary-btn" onclick="toggleWishlist('${product._id}')">♡</button>
+        <button onclick="addToCart('${product.id}')">Add to Cart</button>
+        <button class="secondary-btn" onclick="toggleWishlist('${product.id}')">♡</button>
       </div>
     </div>
   </article>`;
@@ -91,14 +91,14 @@ async function renderProduct(id) {
     el('productDetail').textContent = 'Product not found';
     return;
   }
-  const price = product.price * (1 - product.discount / 100);
+  const price = product.price * (1 - product.discount_percent / 100);
   el('productDetail').innerHTML = `<div class="checkout-grid">
     <img src="${product.images[0]}" alt="${escapeHtml(product.name)}" style="width:100%;border-radius:14px">
     <div><div class="eyebrow">${escapeHtml(product.category)}</div><h1>${escapeHtml(product.name)}</h1>
       <div class="price">${money(price)}</div><p>${escapeHtml(product.description)}</p>
       <p>Stock: ${product.stock}</p>
-      <div class="card-actions"><button onclick="addToCart('${product._id}')">Add to Cart</button>
-      <button onclick="buyNow('${product._id}')">Buy Now</button></div></div></div>`;
+      <div class="card-actions"><button onclick="addToCart('${product.id}')">Add to Cart</button>
+      <button onclick="buyNow('${product.id}')">Buy Now</button></div></div></div>`;
 }
 
 function addToCart(id) {
@@ -106,7 +106,7 @@ function addToCart(id) {
   if (!product) return;
   const existing = state.cart.find(item => item.product === id);
   if (existing) existing.quantity = Math.min(existing.quantity + 1, product.stock);
-  else state.cart.push({ product: id, name: product.name, price: product.price, discount: product.discount, image: product.images[0], quantity: 1 });
+  else state.cart.push({ product: id, name: product.name, price: product.price, discount: product.discount_percent, image: product.images[0], quantity: 1 });
   saveCart();
   message('Added to cart');
 }
@@ -121,7 +121,19 @@ function toggleWishlist(id) {
   if (index >= 0) state.wishlist.splice(index, 1);
   else state.wishlist.push(id);
   localStorage.setItem('rudra-wishlist', JSON.stringify(state.wishlist));
+  syncWishlist(id, index < 0);
   message(index >= 0 ? 'Removed from wishlist' : 'Added to wishlist');
+}
+
+async function syncWishlist(productId, add) {
+  const userResult = await supabase.auth.getUser();
+  const userId = userResult.data.user?.id;
+  if (!userId) return;
+  if (add) {
+    await supabase.from('store_wishlist').upsert({ customer_id: userId, product_id: productId });
+  } else {
+    await supabase.from('store_wishlist').delete().eq('customer_id', userId).eq('product_id', productId);
+  }
 }
 
 function cartSubtotal() {
@@ -207,8 +219,14 @@ async function renderAccount() {
   el('accountBox').innerHTML = `<h2>${escapeHtml(profile?.name || user.user_metadata.full_name)}</h2><p>${escapeHtml(profile?.email || user.email)}</p><h3>Order history</h3>${(orders || []).map(order => `<p>${escapeHtml(order.invoice_number)} — ${money(order.total)} — ${escapeHtml(order.status)}</p>`).join('') || '<p>No orders yet.</p>'}`;
 }
 
-function renderWishlist() {
-  el('wishlistItems').innerHTML = state.products.filter(product => state.wishlist.includes(product._id)).map(productCard).join('') || '<p>No saved products.</p>';
+async function renderWishlist() {
+  const userResult = await supabase.auth.getUser();
+  const userId = userResult.data.user?.id;
+  const { data: wishlistRows } = userId
+    ? await supabase.from('store_wishlist').select('product_id').eq('customer_id', userId)
+    : { data: [] };
+  const ids = (wishlistRows || []).map(row => row.product_id);
+  el('wishlistItems').innerHTML = state.products.filter(product => ids.includes(product.id)).map(productCard).join('') || '<p>No saved products.</p>';
 }
 
 function renderPolicy() {
