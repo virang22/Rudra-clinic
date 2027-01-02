@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rudra Clinic Store Admin</title>
+  <link rel="stylesheet" href="/assets/css/theme.css?v=28">
+  <style>
+    body{background:#14243f;color:#f4f6fb}
+    .admin-wrap{width:min(1180px,calc(100% - 32px));margin:40px auto}
+    .admin-card{border:1px solid #405675;border-radius:14px;padding:22px;background:#1a2d4c;margin:18px 0}
+    input,textarea,select{width:100%;padding:11px;margin:7px 0;border:1px solid #405675;border-radius:8px;background:#101b2d;color:#f4f6fb}
+    button{border:0;border-radius:999px;padding:11px 16px;background:#d5b36a;color:#14243f;font-weight:800;cursor:pointer}
+    table{width:100%;border-collapse:collapse}th,td{padding:10px;border-bottom:1px solid #405675;text-align:left}
+  </style>
+</head>
+<body>
+  <main class="admin-wrap">
+    <h1>Rudra Clinic Store Admin</h1>
+    <p><a href="https://wa.me/918980708036" target="_blank" rel="noopener" style="color:#e3c781">Direct WhatsApp support</a></p>
+    <section id="login" class="admin-card">
+      <h2>Secure admin login</h2>
+      <form id="loginForm"><input name="email" type="email" required placeholder="Admin email"><input name="password" type="password" required placeholder="Password"><button>Login</button></form>
+      <p id="loginError"></p>
+    </section>
+    <section id="dashboard" hidden>
+      <div class="admin-card"><h2>Add product</h2><form id="productForm">
+        <input name="name" required placeholder="Product name"><textarea name="description" required placeholder="Description"></textarea>
+        <select name="category" required><option>Skin</option><option>Hair</option><option>Laser</option></select>
+        <input name="price" required type="number" min="0" step="0.01" placeholder="Price">
+        <input name="discount" type="number" min="0" max="100" value="0" placeholder="Discount %">
+        <input name="stock" required type="number" min="0" placeholder="Stock quantity">
+        <input name="images" required placeholder="Image URL">
+        <button>Add Product</button>
+      </form></div>
+      <div class="admin-card"><h2>Products</h2><div id="products"></div></div>
+      <div class="admin-card"><h2>Orders</h2><div id="orders"></div></div>
+    </section>
+  </main>
+  <script src="/admin-store.js"></script>
+</body>
+</html>

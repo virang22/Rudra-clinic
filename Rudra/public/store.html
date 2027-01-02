@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Rudra Clinic Store</title>
+  <link rel="stylesheet" href="/assets/css/theme.css?v=28">
+  <style>
+    body{background:#14243f;color:#f4f6fb}
+    .store-wrap{width:min(1180px,calc(100% - 32px));margin:auto}
+    .store-nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0;background:#14243fe8;border-bottom:1px solid #405675;backdrop-filter:blur(12px)}
+    .store-nav a{color:#f4f6fb;text-decoration:none;font-weight:700}
+    .store-actions{display:flex;gap:10px;align-items:center}
+    .store-actions button,.store-actions a{border:1px solid #d5b36a;border-radius:999px;padding:10px 14px;background:#d5b36a;color:#14243f;text-decoration:none;font-weight:700;cursor:pointer}
+    .store-hero{padding:70px 0 42px}
+    .store-hero h1{margin:0;font:500 clamp(2.8rem,7vw,5.5rem)/1 Georgia,serif}
+    .store-controls{display:grid;grid-template-columns:1fr 180px 180px;gap:12px;margin:24px 0}
+    .store-controls input,.store-controls select,.checkout-form input,.checkout-form textarea,.checkout-form select{width:100%;border:1px solid #405675;border-radius:8px;padding:12px;background:#101b2d;color:#f4f6fb}
+    .product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;padding:24px 0 70px}
+    .product-card{overflow:hidden;border:1px solid #405675;border-radius:14px;background:#1a2d4c}
+    .product-card img{width:100%;aspect-ratio:1.3;object-fit:cover}
+    .product-card__body{padding:18px}
+    .product-card h2{font:500 1.35rem Georgia,serif;margin:8px 0}
+    .product-card p{color:#c3cede;min-height:44px}
+    .price{color:#e3c781;font-weight:800}
+    .card-actions{display:flex;gap:8px;margin-top:14px}
+    .card-actions button,.primary-btn{flex:1;border:0;border-radius:999px;padding:11px;background:#d5b36a;color:#14243f;font-weight:800;cursor:pointer}
+    .secondary-btn{border:1px solid #405675;border-radius:999px;padding:11px;background:transparent;color:#f4f6fb;cursor:pointer}
+    .page-section{display:none;padding:30px 0 70px}
+    .page-section.active{display:block}
+    .cart-row{display:grid;grid-template-columns:90px 1fr auto auto;gap:16px;align-items:center;padding:18px 0;border-bottom:1px solid #405675}
+    .cart-row img{width:90px;height:90px;object-fit:cover;border-radius:8px}
+    .checkout-grid{display:grid;grid-template-columns:1fr 360px;gap:24px}
+    .checkout-form{display:grid;gap:12px}
+    .summary,.account-box{border:1px solid #405675;border-radius:14px;padding:22px;background:#1a2d4c}
+    .status-message{min-height:22px;color:#e3c781}
+    .policy{max-width:760px;color:#c3cede;line-height:1.8}
+    .admin-table{width:100%;border-collapse:collapse}
+    .admin-table th,.admin-table td{padding:10px;border-bottom:1px solid #405675;text-align:left}
+    .modal-backdrop{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;background:#07101dcc}
+    .modal-backdrop.open{display:grid}
+    .modal-box{width:min(520px,100%);padding:28px;border:1px solid #405675;border-radius:14px;background:#1a2d4c}
+    @media(max-width:760px){.product-grid{grid-template-columns:1fr}.store-controls,.checkout-grid{grid-template-columns:1fr}.store-nav{align-items:flex-start;flex-direction:column}.cart-row{grid-template-columns:70px 1fr auto}.cart-row img{width:70px;height:70px}}
+  </style>
+</head>
+<body>
+  <nav class="store-nav store-wrap">
+    <a href="#shop">RUDRA CLINIC STORE</a>
+    <div class="store-actions">
+      <a href="#account">Account</a>
+      <a href="#wishlist">Wishlist</a>
+      <a href="#cart">Cart (<span id="cartCount">0</span>)</a>
+    </div>
+  </nav>
+  <main class="store-wrap">
+    <section id="shop" class="page-section active">
+      <div class="store-hero"><div class="eyebrow">SKIN • HAIR • LASER</div><h1>Care products for your routine.</h1><p>Browse our clinic-selected products. Delivery is available within Gujarat.</p></div>
+      <div class="store-controls">
+        <input id="search" type="search" placeholder="Search products">
+        <select id="category"><option value="">All categories</option><option>Skin</option><option>Hair</option><option>Laser</option></select>
+        <select id="sort"><option value="">Newest</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name</option></select>
+      </div>
+      <div id="products" class="product-grid"></div>
+    </section>
+    <section id="product" class="page-section">
+      <div id="productDetail"></div>
+    </section>
+    <section id="cart" class="page-section">
+      <h1>Your cart</h1><div id="cartItems"></div><div id="cartSummary"></div>
+    </section>
+    <section id="checkout" class="page-section">
+      <h1>Checkout</h1><div class="checkout-grid">
+        <form id="checkoutForm" class="checkout-form">
+          <input name="name" required placeholder="Full name">
+          <input name="phone" required inputmode="tel" placeholder="Mobile number">
+          <input name="email" required type="email" placeholder="Email">
+          <textarea name="address" required placeholder="Delivery address"></textarea>
+          <input name="pinCode" required inputmode="numeric" maxlength="6" placeholder="Gujarat PIN code">
+          <select name="paymentMethod"><option value="cod">Cash on Delivery</option></select>
+          <input name="couponCode" placeholder="Coupon code (optional)">
+          <button class="primary-btn" type="submit">Place COD Order</button>
+        </form>
+        <aside id="checkoutSummary" class="summary"></aside>
+      </div>
+    </section>
+    <section id="account" class="page-section">
+      <h1>Account</h1><div id="accountBox" class="account-box"></div>
+    </section>
+    <section id="wishlist" class="page-section"><h1>Wishlist</h1><div id="wishlistItems" class="product-grid"></div></section>
+    <section id="policy" class="page-section"><h1>Policies</h1><div class="policy" id="policyContent"></div></section>
+  </main>
+  <div id="message" class="status-message store-wrap"></div>
+  <script src="/store.js"></script>
+</body>
+</html>
